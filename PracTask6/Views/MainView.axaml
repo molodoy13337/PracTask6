@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             x:DataType="viewmodels:MainWindowViewModel"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:PracTask6.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="PracTask6.MainView">
+   <UserControl.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="LightBlue"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style Selector="TextBox#Title">
+            <Setter Property="Background" Value="LightYellow"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+        </Style>
+
+        <Style Selector="StackPanel Button">
+            <Setter Property="Background" Value="LightGreen"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style Selector=".highlight TextBlock">
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="Foreground" Value="DarkRed"/>
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Orange"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="Green"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="LightBlue"/>
+        </Style>
+
+        <Style Selector="ListBoxItem:nth-child(even)">
+            <Setter Property="Background" Value="LightGray"/>
+        </Style>
+
+        <Style Selector="TextBlock.income">
+            <Setter Property="Foreground" Value="Green"/>
+        </Style>
+        <Style Selector="TextBlock.expense">
+            <Setter Property="Foreground" Value="Red"/>
+        </Style>
+
+        <Style Selector=":is(Button)">
+            <Setter Property="Background" Value="LightCoral"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="TextBlock[FontSize=16]">
+            <Setter Property="Foreground" Value="Purple"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+
+            <TextBlock FontSize="18" FontWeight="Bold">5.1.2 – 5.1.4 Стили кнопок</TextBlock>
+            <StackPanel>
+                <Button Content="Кнопка внутри StackPanel"/>
+                <Button Content="Ещё внутри StackPanel"/>
+            </StackPanel>
+            <Button Content="Кнопка вне StackPanel"/>
+
+            <TextBlock FontSize="18" FontWeight="Bold">5.1.3 TextBox#Title</TextBlock>
+            <TextBox Name="Title" Text="Этот текстбокс стилизован"/>
+            <TextBox Text="Обычный текстбокс"/>
+
+            <TextBlock FontSize="18" FontWeight="Bold">5.1.5 .highlight TextBlock</TextBlock>
+            <Border Classes="highlight" Background="LightGray" Padding="5">
+                <TextBlock Text="Этот текст будет курсивом и красным"/>
+            </Border>
+            <Border Background="LightGray" Padding="5">
+                <TextBlock Text="Обычный текст"/>
+            </Border>
+
+            <TextBlock FontSize="18" FontWeight="Bold">5.2.3–5.2.4 ListBox (выделение и чётные)</TextBlock>
+            <ListBox Height="150">
+                <ListBoxItem Content="Элемент 1"/>
+                <ListBoxItem Content="Элемент 2"/>
+                <ListBoxItem Content="Элемент 3"/>
+                <ListBoxItem Content="Элемент 4"/>
+            </ListBox>
+
+<TextBlock FontSize="18" FontWeight="Bold">5.3 Привязка стилей (доход/расход)</TextBlock>
+<ListBox ItemsSource="{Binding Operations}" Height="200">
+    <ListBox.ItemTemplate>
+        <DataTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="{Binding Description}" Width="100"/>
+                <TextBlock Text="{Binding Amount, StringFormat='{}{0:C}'}"
+                           Classes.income="{Binding IsIncome}"
+                           Classes.expense="{Binding !IsIncome}"/>
+            </StackPanel>
+        </DataTemplate>
+    </ListBox.ItemTemplate>
+</ListBox>
+
+            <TextBlock FontSize="18" FontWeight="Bold">5.5.1 Стиль по значению FontSize=16</TextBlock>
+            <TextBlock Text="Этот текст имеет размер 16 (должен быть фиолетовым)" FontSize="16"/>
+            <TextBlock Text="Этот текст имеет размер 14 (обычный)" FontSize="14"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:a="using:Material.Styles.Assists"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Task56.MainView">
+  <StackPanel Margin="20" Spacing="15">
+
+        <TextBlock Text="5.6.4 Стандартные элементы (но стилизованные Material Theme)"/>
+
+        <TextBlock Text="TextBlock (обычный)"/>
+        <TextBox Text="TextBox обычный"/>
+
+        <Button Content="Button"/>
+
+        <CheckBox Content="CheckBox"/>
+
+        <RadioButton Content="RadioButton 1" GroupName="Group"/>
+        <RadioButton Content="RadioButton 2" GroupName="Group"/>
+
+        <DatePicker/>
+
+        <ComboBox>
+            <ComboBoxItem Content="Option 1"/>
+            <ComboBoxItem Content="Option 2"/>
+        </ComboBox>
+
+        <!-- 5.6.7 Outlined стили для TextBox и ComboBox -->
+        <TextBlock Text="5.6.7 Outlined элементы" Margin="0,20,0,0"/>
+        <TextBox a:TextFieldAssist.Label="TextBox"
+                 UseFloatingWatermark="True"
+                 Theme="{StaticResource OutlineTextBox}"
+                 Classes="outline densed"
+                 Text="Пример outlined"/>
+
+        <ComboBox Theme="{StaticResource MaterialOutlineComboBox}"
+                  a:ComboBoxAssist.Label="ComboBox">
+            <ComboBoxItem Content="Option 1"/>
+            <ComboBoxItem Content="Option 2"/>
+        </ComboBox>
+
+    </StackPanel>
+</UserControl>
